@@ -6,6 +6,7 @@ Create Date: 2026-06-06
 """
 
 from alembic import op
+from sqlalchemy import inspect
 import sqlalchemy as sa
 
 
@@ -16,8 +17,14 @@ branch_labels = None
 depends_on = None
 
 
+def _create_table_if_missing(table_name: str, *columns, **kwargs) -> None:
+    inspector = inspect(op.get_bind())
+    if table_name not in inspector.get_table_names():
+        op.create_table(table_name, *columns, **kwargs)
+
+
 def upgrade() -> None:
-    op.create_table(
+    _create_table_if_missing(
         "teachers",
         sa.Column("id", sa.String(length=36), primary_key=True, nullable=False),
         sa.Column("name", sa.String(length=255), nullable=False),
@@ -27,7 +34,7 @@ def upgrade() -> None:
         sa.UniqueConstraint("email", name="uq_teachers_email"),
     )
 
-    op.create_table(
+    _create_table_if_missing(
         "users",
         sa.Column("id", sa.String(length=36), primary_key=True, nullable=False),
         sa.Column("name", sa.String(length=255), nullable=False),
@@ -37,7 +44,7 @@ def upgrade() -> None:
         sa.UniqueConstraint("email", name="uq_users_email"),
     )
 
-    op.create_table(
+    _create_table_if_missing(
         "students",
         sa.Column("id", sa.String(length=36), primary_key=True, nullable=False),
         sa.Column("name", sa.String(length=255), nullable=False),
@@ -46,7 +53,7 @@ def upgrade() -> None:
         sa.Column("created_at", sa.DateTime(), nullable=True),
     )
 
-    op.create_table(
+    _create_table_if_missing(
         "students_v2",
         sa.Column("id", sa.String(length=36), primary_key=True, nullable=False),
         sa.Column("name", sa.String(length=255), nullable=False),
@@ -56,7 +63,7 @@ def upgrade() -> None:
         sa.ForeignKeyConstraint(["teacher_id"], ["users.id"]),
     )
 
-    op.create_table(
+    _create_table_if_missing(
         "media",
         sa.Column("id", sa.String(length=36), primary_key=True, nullable=False),
         sa.Column("student_id", sa.String(length=36), nullable=False),
@@ -65,7 +72,7 @@ def upgrade() -> None:
         sa.Column("upload_time", sa.DateTime(), nullable=True),
     )
 
-    op.create_table(
+    _create_table_if_missing(
         "results",
         sa.Column("id", sa.String(length=36), primary_key=True, nullable=False),
         sa.Column("media_id", sa.String(length=36), nullable=False),
@@ -75,7 +82,7 @@ def upgrade() -> None:
         sa.Column("created_at", sa.DateTime(), nullable=True),
     )
 
-    op.create_table(
+    _create_table_if_missing(
         "videos",
         sa.Column("id", sa.String(length=36), primary_key=True, nullable=False),
         sa.Column("teacher_id", sa.String(length=36), nullable=False),
@@ -91,7 +98,7 @@ def upgrade() -> None:
         sa.ForeignKeyConstraint(["teacher_id"], ["users.id"]),
     )
 
-    op.create_table(
+    _create_table_if_missing(
         "frame_results",
         sa.Column("id", sa.String(length=36), primary_key=True, nullable=False),
         sa.Column("video_id", sa.String(length=36), nullable=False),
@@ -106,7 +113,7 @@ def upgrade() -> None:
         sa.ForeignKeyConstraint(["video_id"], ["videos.id"]),
     )
 
-    op.create_table(
+    _create_table_if_missing(
         "student_track_results",
         sa.Column("id", sa.String(length=36), primary_key=True, nullable=False),
         sa.Column("video_id", sa.String(length=36), nullable=False),
