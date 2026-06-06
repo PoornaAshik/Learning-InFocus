@@ -1,0 +1,16 @@
+.env
+venv/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+*.log
+rtrp.db
+uploads/
+!uploads/.gitkeep

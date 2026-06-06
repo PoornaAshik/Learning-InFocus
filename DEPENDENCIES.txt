@@ -1,0 +1,120 @@
+═══════════════════════════════════════════════════════════════════════════════
+RTRP - Real-Time Reaction Processor | Dependencies & Setup Guide
+═══════════════════════════════════════════════════════════════════════════════
+
+BACKEND DEPENDENCIES (Python 3.8+)
+───────────────────────────────────
+
+To set up the backend environment, run:
+  cd backend
+  pip install -r requirements.txt
+
+Key dependencies:
+  • FastAPI >= 0.115.0 (API framework)
+  • SQLAlchemy >= 2.0.32 (Database ORM)
+  • Pydantic >= 2.8.2 (Data validation)
+  • PyTorch >= 2.4.1 (Deep learning framework)
+  • OpenCV >= 4.10.0.84 (Computer vision)
+  • Ultralytics >= 8.3.0 (YOLOv8 detection)
+  • MediaPipe >= 0.10.14 (Face/hand detection)
+  • Psycopg2 >= 2.9.10 (PostgreSQL driver)
+  • Bcrypt >= 4.2.0 (Password hashing)
+  • Python-Jose >= 3.3.0 (JWT tokens)
+  • Cloudinary >= 1.41.0 (Cloud storage)
+
+FRONTEND DEPENDENCIES (Node.js 16+)
+────────────────────────────────────
+
+To set up the frontend environment, run:
+  cd frontend
+  npm install
+
+Key dependencies:
+  • React >= 18.3.1 (UI framework)
+  • Vite >= 5.2.12 (Build tool)
+  • React Router >= 6.23.1 (Routing)
+  • Axios >= 1.8.4 (HTTP client)
+  • Recharts >= 2.15.3 (Charts/graphs)
+  • TailwindCSS >= 3.4.17 (Styling)
+  • Lucide React >= 0.468.0 (Icons)
+  • React Dropzone >= 14.2.3 (File uploads)
+  • React Hot Toast >= 2.5.2 (Notifications)
+
+DEPLOYMENT
+───────────
+
+Render backend service:
+  • Uses root render.yaml
+  • Start command: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+  • Set ALLOWED_ORIGINS to include your Vercel domain if you bypass the Vercel proxy
+
+Vercel frontend project:
+  • Uses frontend/vercel.json for API and upload-path rewrites
+  • Replace the Render service URL placeholder before deploying
+
+AI MODEL FILES
+───────────────
+
+The backend includes AI models that need to be downloaded separately:
+
+1. Face Landmarker Model (MediaPipe)
+   Location: backend/app/ai/weights/face_landmarker.task
+   Download from: https://developers.google.com/mediapipe/solutions/vision/face_landmarker/
+   
+2. YOLOv8 Model (Ultralytics)
+   Location: backend/app/ai/weights/yolov8n.pt
+   Download from: https://github.com/ultralytics/yolov8
+   Command: yolo export model=yolov8n.pt format=pt
+
+DATABASE
+─────────
+
+PostgreSQL (recommended for production)
+  • Version: 12.0+
+  • Set connection string in backend/.env
+
+SQLite (used for development)
+  • Automatically created in backend/app/core/database.py
+
+ENVIRONMENT VARIABLES
+──────────────────────
+
+Create a .env file in the backend directory with:
+  DATABASE_URL=postgresql://user:password@localhost:5432/rtrp
+  JWT_SECRET=your-secret-key-here
+  CLOUDINARY_NAME=your-cloudinary-name
+  CLOUDINARY_API_KEY=your-api-key
+  CLOUDINARY_API_SECRET=your-secret
+
+DOCKER SETUP (Optional)
+────────────────────────
+
+To run with Docker Compose:
+  docker-compose up
+
+This will automatically build and start:
+  • Backend API (FastAPI)
+  • Frontend (Vite dev server)
+  • PostgreSQL database
+
+BUILD & RUN
+───────────
+
+Manual startup:
+  # Terminal 1 - Backend
+  cd backend
+  pip install -r requirements.txt
+  python -m uvicorn app.main:app --reload
+
+  # Terminal 2 - Frontend
+  cd frontend
+  npm install
+  npm run dev
+
+Or use the provided scripts:
+  Windows: .\start.ps1
+  Linux/Mac: bash start.sh
+
+═══════════════════════════════════════════════════════════════════════════════
+For more information, see the README files in each directory.
+═══════════════════════════════════════════════════════════════════════════════

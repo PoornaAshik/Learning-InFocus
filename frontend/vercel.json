@@ -1,0 +1,20 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://YOUR_RENDER_SERVICE.onrender.com/:path*"
+    },
+    {
+      "source": "/student-photos/:path*",
+      "destination": "https://YOUR_RENDER_SERVICE.onrender.com/student-photos/:path*"
+    },
+    {
+      "source": "/result-videos/:path*",
+      "destination": "https://YOUR_RENDER_SERVICE.onrender.com/result-videos/:path*"
+    },
+    {
+      "source": "/:path*",
+      "destination": "/index.html"
+    }
+  ]
+}
